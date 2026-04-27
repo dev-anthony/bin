@@ -40,14 +40,14 @@ import { readFileSync } from "fs";
 // the first digit of 20 is 2.
 // the "Measure" is 2.
 //"Eve's Brood" allegories, the "First" is half of the "Least" (the Mother/Child split).
-// if the Least is 20, and the "Measure of the First" is the act of splitting the seed..and 
+// if the Least is 20, and the "Measure of the First" is the act of splitting the seed..and
 // "the first" could mean the first eve byte in the sequence, not the minimum...
 // to cut the long story short
 // seed of the smallest = smallest prime factor of 20 = 2
 // measure of the first = 2
 // swelling by the measure =  multiplied each original byte by 2
 // to undo i just divide by 2...bah blah blah..
-// The divide by 2 is part of how we derived the number 10 from the story (20 / 2 = 10), 
+// The divide by 2 is part of how we derived the number 10 from the story (20 / 2 = 10),
 // but the actual decryption operation is subtract 10. ...because i tried all mathematical operations and only subtraction worked...same way i did with the ASCII stuff..
 //
 //
@@ -65,7 +65,7 @@ import { readFileSync } from "fs";
 
 
 
-const bytes = Array.from(readFileSync("puzzles/01/01.data.bin"));
+const bytes = Array.from(readFileSync("puzzles/01-sorting-of-souls/01.data.bin"));
 
 
 console.log(bytes);
@@ -113,14 +113,14 @@ bytes.forEach((byte, index) => {
 });
 
 
-//  decrypt amazih — reverse the array 
+//  decrypt amazih — reverse the array
 // "the first and the last exchanged their spirits, then the next pair turned inward"
 function decryptAmazigh(values) {
   return [...values].reverse();
 }
 
 
-// decrypt eve.. subtract the shift 
+// decrypt eve.. subtract the shift
 // you added 10 to every eve byte. to undo that i subtracted 10.
 // shift was calculated above from the most frequent byte 42 minus space 32.
 // story also confirms.. smallest eve byte is 20, seed of 20 (smallest prime factor) = 2, 20/2 = 10.
@@ -129,7 +129,7 @@ function decryptEve(values) {
 }
 
 
-// decrypt the rest.. mirror unique values 
+// decrypt the rest.. mirror unique values
 // "voids ordered from least to greatest... mirror raised... deepest became shallowest"
 // sort the unique meek values. then map smallest↔largest, second↔second-to-last, etc...
 function decryptMeek(values) {
